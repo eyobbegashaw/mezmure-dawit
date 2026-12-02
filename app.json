@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "መዝሙረ ዳዊት",
+    "slug": "mezmure-dawit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#10251F"
+    },
+    "android": {
+      "package": "com.eyob.mezmuredawit",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#10251F"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.eyob.mezmuredawit"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash.png",
+          "imageWidth": 190,
+          "resizeMode": "contain",
+          "backgroundColor": "#10251F",
+          "dark": {
+            "image": "./assets/images/splash.png",
+            "backgroundColor": "#101A16"
+          }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true,
+          "enableBackgroundRecording": false
+        }
+      ],
+      "expo-asset",
+      "expo-font",
+      "expo-sharing"
+    ]
+  }
+}
