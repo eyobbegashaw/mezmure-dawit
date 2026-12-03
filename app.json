@@ -16,7 +16,13 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#10251F"
-      }
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "ios": {
       "bundleIdentifier": "com.eyob.mezmuredawit"
@@ -45,6 +51,12 @@
       "expo-asset",
       "expo-font",
       "expo-sharing"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c7f8a7eb-13c5-46be-a713-926ae08e0edd"
+      }
+    },
+    "owner": "abyata"
   }
 }
