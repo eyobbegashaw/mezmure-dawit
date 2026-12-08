@@ -192,7 +192,7 @@ export function Drawer({
                 isDark ? 'text-[#A7B0A7]' : 'text-[#7D857D]'
               }`}
             >
-              ያለ internet የሚሰራ እና የድምጽ ፋይሎችን ከ{' '}
+              የድምጽ ፋይሎችን ከ{' '}
               <a
                 href="https://eathebook.org"
                 target="_blank"

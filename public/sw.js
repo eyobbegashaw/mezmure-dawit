@@ -1,8 +1,7 @@
-const CACHE_NAME = 'mezmure-dawit-v1';
-const SHELL_ASSETS = [
-  '/',
-  '/index.html',
+const CACHE_NAME = 'mezmure-dawit-v2';
+const STATIC_ASSETS = [
   '/manifest.webmanifest',
+  '/favicon.png',
   '/assets/images/icon.png',
   '/assets/images/main.png',
   '/assets/images/each.png',
@@ -10,7 +9,7 @@ const SHELL_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
   );
   self.skipWaiting();
 });
@@ -32,17 +31,24 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for static assets and audio files
+  // Cache-first only for media/images; network-first for app shell & code
+  if (url.pathname.startsWith('/assets/audio/') || url.pathname.startsWith('/assets/images/')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      });
-    })
+    fetch(event.request).catch(() => caches.match(event.request))
   );
 });

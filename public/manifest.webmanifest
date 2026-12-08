@@ -1,7 +1,7 @@
 {
   "name": "መዝሙረ ዳዊት",
   "short_name": "መዝሙረ ዳዊት",
-  "description": "የቅዱስ ዳዊት መዝሙሮች — ያለ ኢንተርኔት የሚሰራ መተግበሪያ",
+  "description": "የቅዱስ ዳዊት መዝሙሮች",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
