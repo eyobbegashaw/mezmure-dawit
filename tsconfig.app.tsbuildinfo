@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/drawer.tsx","./src/components/header.tsx","./src/components/miniplayer.tsx","./src/components/playerscreen.tsx","./src/components/trackrow.tsx","./src/components/welcomescreen.tsx","./src/data/mezmurdata.ts","./src/hooks/useaudioplayer.ts","./src/hooks/usepwainstall.ts","./src/types/index.ts"],"version":"5.9.3"}
