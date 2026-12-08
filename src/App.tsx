@@ -176,7 +176,7 @@ export function App() {
         canInstall={canInstall}
         onInstall={() => void promptInstall()}
         onNext={() => {
-          if (onboardingStep < 2) {
+          if (onboardingStep < 1) {
             setOnboardingStep((s) => s + 1);
           } else {
             setScreen('home');

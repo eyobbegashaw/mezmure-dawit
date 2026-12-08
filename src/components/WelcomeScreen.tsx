@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Download, Headphones, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, Sparkles } from 'lucide-react';
 import { ThemeMode } from '../types';
 
 interface WelcomeScreenProps {
@@ -11,13 +11,12 @@ interface WelcomeScreenProps {
   onSkip: () => void;
 }
 
-const STEP_TITLES = ['በልሳነ ግዕዝ', 'ለአጠቃቀም ምቹ', 'ያለ Internet ያዳምጡ'];
+const STEP_TITLES = ['በልሳነ ግዕዝ', 'ለአጠቃቀም ምቹ'];
 const STEP_DESCRIPTIONS = [
   'የ፯ቱ ዕለታት መዝሙሮች ያካተተ',
   'በቀላሉ የተደራጀ ስለሆነ በቀላል እና በፍጥነት መጠቀም ይችላሉ',
-  'በሁሉም ቦታ ያለ ዳታ/ኢንተርኔት የሚሰራ መተግበሪያ',
 ];
-const STEP_ICONS = [BookOpen, Sparkles, Headphones];
+const STEP_ICONS = [BookOpen, Sparkles];
 
 export function WelcomeScreen({
   step,
@@ -70,9 +69,9 @@ export function WelcomeScreen({
           </p>
 
           <div className="mt-7 flex items-center gap-2">
-            {[0, 1, 2].map((i) => (
+            {STEP_TITLES.map((title, i) => (
               <span
-                key={i}
+                key={title}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   i === step
                     ? `w-6 ${isDark ? 'bg-[#D6B46E]' : 'bg-[#B58A45]'}`
@@ -87,7 +86,9 @@ export function WelcomeScreen({
             onClick={onNext}
             className="mt-8 flex h-[54px] w-[85%] max-w-xs cursor-pointer items-center justify-center gap-2.5 rounded-[17px] bg-[#244D3B] px-6 font-bold text-white shadow-md transition-opacity hover:opacity-95"
           >
-            <span className="text-base">{step < 2 ? 'ቀጥል' : 'ጀምር'}</span>
+            <span className="text-base">
+              {step < STEP_TITLES.length - 1 ? 'ቀጥል' : 'ጀምር'}
+            </span>
             <ArrowRight className="h-5 w-5" />
           </button>
 
